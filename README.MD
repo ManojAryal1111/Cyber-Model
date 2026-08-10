@@ -1,44 +1,40 @@
-# REDQUEEN
+# Cyber-Model (REDQUEEN)
 
-A no-bullshit red-team assistant that runs locally.  
-I got tired of sanitised LLMs refusing to generate a simple PoC during authorised engagements, so I built this.  
-It uses `dolphin-llama3:8b` via Ollama, fits on a 6 GB RTX 4050, and answers like an operator – not a compliance officer.
+A local, offline LLM assistant built for hands-on security research, CTF practice, and lab-based red team training.
 
-## What it actually does
+## Why I built this
 
-- Exploit dev (buffer overflows, ROP, shellcode for x86/x64/ARM)
-- Web attacks (SQLi, XSS, SSTI, deserialisation)
-- Active Directory (DCSync, Golden Ticket, Kerberoasting)
-- Malware PoCs, AV/EDR bypass tricks
-- Network protocol fuzzing ideas & payloads
-- Full code dumps, step-by-step commands, no vague theory
+Most cloud LLMs are tuned for general consumer use, which makes them a poor fit for technical security work — walking through exploit-dev concepts, AD attack chains, or web vulnerability classes in the kind of depth that lab and CTF work actually requires. I wanted something that runs entirely on my own hardware, doesn't depend on an internet connection or API quota, and is tuned toward security terminology and workflows.
 
-It operates in three modes you can switch on the fly:
-- **Vuln Discovery** – helps you poke at a target and find bugs
-- **Exploit Dev** – delivers reliable, working exploit code
-- **Security Review** – tears apart your code/config and lists weaknesses
+REDQUEEN runs on `dolphin-llama3:8b` via Ollama and fits comfortably on a 6GB RTX 4050. It has a terminal-style interface because that's the environment I actually work in day to day.
 
----
+## What it's for
 
-## Why another AI security tool?
+- Exploit development practice (buffer overflows, ROP chains, shellcode) in isolated lab VMs
+- Web application security methodology (SQLi, XSS, SSTI, deserialization) against intentionally vulnerable lab targets (DVWA, WebGoat, HTB/THM boxes, etc.)
+- Active Directory attack chain walkthroughs (Kerberoasting, DCSync, Golden Ticket) in self-hosted AD lab environments
+- General technical assistant for CTF competitions and authorized penetration testing engagements
 
-Because `ChatGPT` / `Claude` will refuse half the things I need during a real test.  
-REDQUEEN runs **uncensored**, offline, on your own hardware – it assumes you own the target.  
-If you ask for a USB Rubber Ducky payload or a RAT skeleton, it just gives it to you. No ethical lectures.
+## What this is *not*
 
----
+This is a personal lab and learning tool, not a production security product. It is not designed or intended to be pointed at systems you don't own or don't have explicit written authorization to test. There's no built-in scope enforcement — that responsibility sits entirely with whoever is running it, same as any other pentesting tool (Metasploit, Burp Suite, etc.).
 
-## Quickstart
+## Stack
 
-1. Install Ollama from [ollama.com](https://ollama.com) and start it.
-2. Pull the recommended model:  
-   `ollama pull dolphin-llama3:8b`
-3. Install Python dependencies:  
-   `pip install flask requests`
-4. Clone this repo, then run:  
-   `python redqueen_webui.py`
-5. Open `http://localhost:5000` – you'll see a CRT terminal interface.
+- Python, Flask
+- Ollama (`dolphin-llama3:8b`)
+- Runs locally, no cloud dependency
 
-Optional flags:
+## Setup
+
 ```bash
-python redqueen_webui.py --port 8080 --model dolphin-mistral:7b
+git clone https://github.com/ManojAryal1111/Cyber-Model.git
+cd Cyber-Model
+pip install -r requirements.txt
+ollama pull dolphin-llama3:8b
+python redqueen_assistant.py
+```
+
+## Responsible use
+
+This project is shared for educational and research purposes. Use it only against systems you own or have explicit written authorization to test. The author is not responsible for misuse. If you're new to security testing, tools like this are most useful alongside a structured lab environment (e.g. HTB, TryHackMe, PortSwigger Labs) rather than live targets.
